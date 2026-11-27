@@ -1,0 +1,48 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>View Lost & Found Items</h1>
+
+<form method="GET">
+    <input type="text" name="search"
+           placeholder="Search item name...">
+    <button type="submit">Search</button>
+</form>
+
+<div class="items-container">
+
+    {% for item in items %}
+
+        <div class="item-card">
+
+            <h3>{{ item.item_name }}</h3>
+
+            <p><b>Description:</b> {{ item.description }}</p>
+
+            <p><b>Category:</b> {{ item.category }}</p>
+
+            <p><b>Location:</b> {{ item.location }}</p>
+
+            <p><b>Status:</b> {{ item.status }}</p>
+
+            <p><b>Contact:</b> {{ item.contact_name }}</p>
+
+            <p><b>Phone:</b> {{ item.contact_number }}</p>
+
+            <p><b>Date:</b> {{ item.date_reported }}</p>
+
+        </div>
+
+    {% empty %}
+
+        <p>No items available.</p>
+
+    {% endfor %}
+
+</div>
+
+<a href="{% url 'home' %}">Back to Home</a>
+
+{% endblock %}

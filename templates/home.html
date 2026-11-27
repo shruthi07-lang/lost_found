@@ -1,0 +1,427 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .hero {
+        background: linear-gradient(135deg, #243b55, #141e30);
+        color: white;
+        padding: 60px 30px;
+        text-align: center;
+        border-radius: 12px;
+        margin-bottom: 30px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+        margin-bottom: 15px;
+    }
+
+    .hero p {
+        font-size: 17px;
+        line-height: 1.7;
+    }
+
+    .hero-buttons {
+        margin-top: 25px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        margin: 8px;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+    }
+
+    .btn-primary {
+        background: #f0b429;
+        color: #243b55;
+    }
+
+    .btn-secondary {
+        background: white;
+        color: #243b55;
+    }
+
+    .section-title {
+        text-align: center;
+        color: #243b55;
+        margin: 35px 0 25px;
+    }
+
+    .stats-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 25px;
+        width: 220px;
+        text-align: center;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+
+    .stat-card h2 {
+        font-size: 32px;
+        color: #243b55;
+    }
+
+    .stat-card p {
+        color: #666;
+    }
+
+    .quick-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .quick-card {
+        background: white;
+        padding: 25px;
+        width: 250px;
+        text-align: center;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+
+    .quick-card h3 {
+        color: #243b55;
+    }
+
+    .quick-card p {
+        color: #666;
+    }
+
+    .quick-card a {
+        color: #243b55;
+        text-decoration: none;
+    }
+
+    .search-section {
+        background: white;
+        padding: 30px;
+        text-align: center;
+        border-radius: 10px;
+        margin: 30px 0;
+    }
+
+    .search-section input {
+        padding: 12px;
+        width: 60%;
+        max-width: 350px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+
+    .search-section button {
+        padding: 12px 20px;
+        background: #243b55;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .recent-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .item-card {
+        background: white;
+        padding: 20px;
+        width: 250px;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+
+    .item-card h3 {
+        color: #243b55;
+    }
+
+    .view-all {
+        text-align: center;
+        margin: 20px;
+    }
+
+    .view-all a {
+        color: #243b55;
+        font-weight: bold;
+        text-decoration: none;
+    }
+</style>
+
+
+<!-- HERO SECTION -->
+
+<div class="hero">
+
+    <h1>🎓 Campus Lost & Found</h1>
+
+    <h2>Lost Something? Let's Find It Together.</h2>
+
+    <p>
+        A trusted campus platform to report lost belongings,
+        discover found items and reconnect students with
+        their valuable possessions.
+    </p>
+
+    <div class="hero-buttons">
+
+        <a href="{% url 'add_item' %}"
+           class="btn btn-primary">
+            Report an Item
+        </a>
+
+        <a href="{% url 'item_list' %}"
+           class="btn btn-secondary">
+            View All Items
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- SEARCH SECTION -->
+
+<div class="search-section">
+
+    <h2>🔍 Find Your Belongings</h2>
+
+    <p>Search for lost or found items on campus</p>
+
+    <form method="GET" action="{% url 'item_list' %}">
+
+        <input type="text"
+               name="search"
+               placeholder="Enter item name...">
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- CAMPUS OVERVIEW -->
+
+<h2 class="section-title">
+    Campus Overview
+</h2>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+
+        <h2>📦</h2>
+
+        <h3>Total Items</h3>
+
+        <h2>{{ total_items }}</h2>
+
+        <p>All reported items</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>🔍</h2>
+
+        <h3>Lost Items</h3>
+
+        <h2>{{ lost_items }}</h2>
+
+        <p>Items reported missing</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>🎒</h2>
+
+        <h3>Found Items</h3>
+
+        <h2>{{ found_items }}</h2>
+
+        <p>Items found on campus</p>
+
+    </div>
+
+</div>
+
+
+<!-- QUICK ACCESS -->
+
+<h2 class="section-title">
+    Quick Access
+</h2>
+
+<div class="quick-container">
+
+    <div class="quick-card">
+
+        <h2>📢</h2>
+
+        <h3>
+            <a href="{% url 'add_item' %}">
+                Report Lost Item
+            </a>
+        </h3>
+
+        <p>Report belongings you have lost.</p>
+
+    </div>
+
+    <div class="quick-card">
+
+        <h2>🎁</h2>
+
+        <h3>
+            <a href="{% url 'add_item' %}">
+                Report Found Item
+            </a>
+        </h3>
+
+        <p>Help someone recover their belongings.</p>
+
+    </div>
+
+    <div class="quick-card">
+
+        <h2>📋</h2>
+
+        <h3>
+            <a href="{% url 'item_list' %}">
+                View Items
+            </a>
+        </h3>
+
+        <p>Browse all lost and found items.</p>
+
+    </div>
+
+    <div class="quick-card">
+
+        <h2>🤝</h2>
+
+        <h3>
+            <a href="{% url 'item_list' %}">
+                Claim Item
+            </a>
+        </h3>
+
+        <p>Find an item and contact its reporter.</p>
+
+    </div>
+
+    <div class="quick-card">
+
+        <h2>🛠️</h2>
+
+        <h3>
+            <a href="{% url 'item_list' %}">
+                Manage Items
+            </a>
+        </h3>
+
+        <p>View reported items.</p>
+
+    </div>
+
+    <div class="quick-card">
+
+        <h2>👨‍🎓</h2>
+
+        <h3>
+            <a href="{% url 'student_dashboard' %}">
+                Student Dashboard
+            </a>
+        </h3>
+
+        <p>Access your student dashboard.</p>
+
+    </div>
+
+</div>
+
+
+<!-- RECENTLY REPORTED ITEMS -->
+
+<h2 class="section-title">
+    Recently Reported Items
+</h2>
+
+<p style="text-align:center; color:#666;">
+    Latest lost and found reports on campus
+</p>
+
+<div class="view-all">
+
+    <a href="{% url 'item_list' %}">
+        View All Items →
+    </a>
+
+</div>
+
+<div class="recent-container">
+
+    {% for item in recent_items %}
+
+        <div class="item-card">
+
+            <h3>{{ item.item_name }}</h3>
+
+            <p>
+                <b>Category:</b>
+                {{ item.category }}
+            </p>
+
+            <p>
+                <b>Location:</b>
+                {{ item.location }}
+            </p>
+
+            <p>
+                <b>Status:</b>
+                {{ item.status }}
+            </p>
+
+            <p>
+                <b>Description:</b>
+                {{ item.description }}
+            </p>
+
+            <p>
+                <b>Reported:</b>
+                {{ item.date_reported|date:"d-m-Y" }}
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <p style="text-align:center;">
+            No items reported yet.
+            Be the first to report an item!
+        </p>
+
+    {% endfor %}
+
+</div>
+
+
+{% endblock %}

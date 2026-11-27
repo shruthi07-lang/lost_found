@@ -1,0 +1,38 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <h1>Welcome, {{ request.user.first_name|default:request.user.username }}!</h1>
+
+    <p>Welcome to your Student Dashboard.</p>
+
+    <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+            <h3>View Items</h3>
+            <p>Browse lost and found items.</p>
+            <a href="{% url 'item_list' %}">View Items</a>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Report Item</h3>
+            <p>Report a lost or found item.</p>
+            <a href="{% url 'add_item' %}">Report Item</a>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>My Account</h3>
+            <p>{{ request.user.username }}</p>
+            <p>{{ request.user.email }}</p>
+        </div>
+
+    </div>
+
+    <a href="{% url 'student_logout' %}">Logout</a>
+
+</div>
+
+{% endblock %}

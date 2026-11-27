@@ -1,0 +1,28 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <h1>Report Lost or Found Item</h1>
+
+    <p>Enter the details of the item below.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Submit Item</button>
+    </form>
+
+    <p>
+        <a href="{% url 'item_list' %}">
+            View Lost & Found Items
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

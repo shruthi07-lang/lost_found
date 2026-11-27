@@ -1,0 +1,27 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h1>Report Lost / Found Item</h1>
+
+    <p>Enter the item details below.</p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Submit Item</button>
+
+    </form>
+
+    <a href="{% url 'item_list' %}">Back to View Items</a>
+
+</div>
+
+{% endblock %}
+
